@@ -2,7 +2,7 @@
 
 # Image Text Tool
 
-### Add styled text to any image, right in your browser: no install, no upload, no sign-up
+### Add richly formatted text to any image, with Google Docs-style editing, right in your browser
 
 ![HTML5](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -19,17 +19,32 @@
 
 ## Features
 
-- **Open images** by button, drag and drop, or paste (Ctrl/Cmd + V). PNG, JPG, WebP and GIF.
-- **Click to add text** anywhere on the image; add as many text layers as you like.
-- **Drag to move** text, or nudge it with the arrow keys (Shift = 10 px).
-- **Style each layer:** font, size, colour, bold, italic, alignment, multi-line text.
-- **Outline** (stroke width and colour) for readable text on busy backgrounds.
-- **Background box** with adjustable colour and opacity.
-- **Rotate** text from −180° to 180°.
-- **Duplicate or delete** layers, and switch between them in the layer list.
-- **Download** at the image's original resolution as PNG, JPG or WebP.
-- **Private by design:** everything runs locally in your browser; images never leave your computer.
-- **Light and dark mode**, following your system setting. Works on desktop and mobile.
+### Edit text like a document (Google Docs-style)
+
+- **Rich text editor:** select any words and style just those, or style the whole text when nothing is selected.
+- **Bold, italic, underline, strikethrough**, text **colour** and **highlight** colour, per selection.
+- **20+ fonts**, including Google Fonts (Montserrat, Poppins, Playfair Display, Bebas Neue, Pacifico…) and **Urdu / Arabic** (Noto Nastaliq Urdu, Noto Naskh Arabic).
+- **Per-selection size** (50% to 300%) on top of a base size.
+- **Bulleted and numbered lists** with proper hanging indents.
+- **Alignment:** left, centre, right and justify.
+- **Line spacing, letter spacing, text case** (UPPER, lower, Title) and **right-to-left** direction.
+- **Text boxes that wrap** at a width you choose.
+
+### Design on the image
+
+- **Click to add** text anywhere, **drag** to move, **double-click** to edit.
+- **Handles:** corner to resize, side to change the wrap width, top to rotate (Shift snaps to 15°).
+- **Outline**, **drop shadow** (colour, blur, offset) and a **background box** (fill, opacity, padding, rounded corners, border).
+- **Layer opacity**, rotation, and a **layers panel** to reorder, hide, lock, duplicate and delete.
+
+### Workflow
+
+- **Undo / redo** (Ctrl+Z / Ctrl+Y) and keyboard shortcuts.
+- **Open images** by button, drag and drop, or paste; or start from a **blank canvas** with social-media presets.
+- **Zoom** (fit, 25% to 200%).
+- **Save project** to a file and **open it later** to keep editing.
+- **Download** at full resolution as PNG, JPG or WebP.
+- **Private:** everything runs in your browser; images never leave your computer. Works offline (Google Fonts need internet the first time; system fonts always work).
 
 ## Quick start
 
@@ -59,14 +74,24 @@ python -m http.server 8000
 
 | Step | Action |
 |---|---|
-| 1 | Click **Open image**, drag an image onto the page, or paste one |
-| 2 | Click anywhere on the image to place a new text layer |
-| 3 | Type your text in the **Text** box (press Enter for a new line) |
-| 4 | Adjust font, size, colour, outline, background box and rotation |
-| 5 | Drag the text to position it, or use the arrow keys |
-| 6 | Choose a format and click **Download** |
+| 1 | Click **Open image** (or drag / paste one), or **Blank canvas** to start fresh |
+| 2 | Click anywhere on the image to place a new text box, then type in the **Text** editor |
+| 3 | Select words in the editor and use the toolbar to style them, just like Google Docs |
+| 4 | Set alignment, spacing, wrap width, outline, shadow and background box |
+| 5 | Drag to move; use the handles to resize, set the width or rotate |
+| 6 | **Save project** to continue later, or choose a format and **Download** |
 
-**Keyboard shortcuts** (when the image is focused): arrow keys move the selected text, Shift + arrows move it faster, Delete / Backspace removes it.
+**Keyboard shortcuts**
+
+| Keys | Action |
+|---|---|
+| Ctrl/Cmd + B / I / U | Bold / italic / underline (in the editor) |
+| Ctrl/Cmd + Z, Ctrl/Cmd + Y | Undo, redo |
+| Ctrl/Cmd + D | Duplicate the selected text |
+| Arrow keys (Shift = 10 px) | Move the selected text |
+| Enter | Edit the selected text |
+| Delete / Backspace | Delete the selected text |
+| Esc | Leave the editor |
 
 ## Project structure
 
@@ -82,7 +107,7 @@ image-text-tool/
 
 ## How it works
 
-The image is drawn onto an HTML `<canvas>` at its full resolution. Each text layer is stored as a small object (text, position, font, colours, rotation) and redrawn on top of the image whenever something changes. Downloading renders the final canvas with `canvas.toBlob()`, so the output keeps the original image size. No libraries, no build step, no server.
+The image is drawn onto an HTML `<canvas>` at its full resolution. Each text layer stores its rich text as HTML (from a `contenteditable` editor) plus layer settings (position, width, spacing, effects). To draw a layer, the tool reads the formatted text into "runs" (pieces of text with the same style), wraps them into lines at the chosen width, and paints them onto the canvas with outlines, shadows, highlights and decorations. Downloading renders the final canvas with `canvas.toBlob()`, so the output keeps the original image size. Projects are saved as JSON (image + layers). No libraries, no build step, no server.
 
 ## Browser support
 
